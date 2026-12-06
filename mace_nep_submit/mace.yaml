@@ -1,0 +1,30 @@
+# External MACE scratch-training settings. Example starting values, not a tuned fit.
+# Dataset paths, element list, run name and output folders are derived by the entry.
+model: ScaleShiftMACE
+r_max: 5.0
+hidden_irreps: "128x0e + 128x1o"
+num_interactions: 2
+correlation: 3
+max_ell: 3
+E0s: average
+
+max_num_epochs: 2048
+lr: 0.01
+optimizer: adam
+weight_decay: 0.0000005
+batch_size: 1
+valid_batch_size: 1
+seed: 123
+patience: 2048
+loss: weighted
+energy_weight: 1.0
+forces_weight: 100.0
+default_dtype: float32
+device: cuda
+multiheads_finetuning: false
+ema: false
+swa: false
+
+# To fine-tune, use a separate YAML: remove scratch architecture fields above,
+# set E0s: foundation, add foundation_model: /absolute/path/to/trusted.model,
+# and keep multiheads_finetuning: false. Select method mace_mp0.

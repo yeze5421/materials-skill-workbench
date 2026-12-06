@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "mace-simulation",
+  "structure": {
+    "file": "POSCAR",
+    "format": null,
+    "index": -1,
+    "repeat": [1, 1, 1],
+    "pbc": null
+  },
+  "model": {
+    "family": "mp",
+    "name": "small",
+    "path": null,
+    "dtype": "float32",
+    "trusted": true,
+    "dispersion": false,
+    "enable_cueq": false
+  },
+  "run": {
+    "mode": "md",
+    "steps": 1000,
+    "temperature_K": 300,
+    "timestep_fs": 1,
+    "friction_per_fs": 0.002,
+    "seed": 2026,
+    "log_interval": 10,
+    "trajectory_interval": 20,
+    "fix_com": true,
+    "restart": null
+  },
+  "runtime": {
+    "device": "cuda",
+    "threads": 2,
+    "memory_fraction": 0.8,
+    "output_root": "runs",
+    "gpu_lock_file": null
+  }
+}

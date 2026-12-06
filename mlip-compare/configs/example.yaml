@@ -1,0 +1,54 @@
+# Illustrative placeholders only; replace all paths and declarations before use.
+# Paths are interpreted relative to this configuration file.
+output_root: ./REPLACE_WITH_RESULT_ROOT
+vasp_to_train: ./REPLACE_WITH_VASP_TO_TRAIN.py
+
+test_sets:
+  - id: test_a
+    label: Test A
+    path: ./REPLACE_WITH_TEST_DATA
+    kind: in_distribution_candidate
+    # Declare only associations actually confirmed by the user.
+    # An omitted mapping is unknown, not evidence of a cross-domain test.
+    in_distribution_methods: [source_a]
+
+methods:
+  - id: source_a
+    label: Source A
+    color: auto
+    aliases: []
+    train_sets:
+      - N: 10
+        path: ./REPLACE_WITH_TRAIN_AND_VALID_DATA.xyz
+        split_record: ./REPLACE_WITH_FRAME_MAP.csv
+
+models:
+  - id: model_a
+    type: nep
+    method: source_a
+    N: 10
+    seed: null
+    file: ./REPLACE_WITH_MODEL_FILE
+    backend: calorine
+
+conventions:
+  energy_key: REF_energy
+  forces_key: force
+  stress_key: REF_stress
+  stress_unit: eV/angstrom^3
+  stress_sign: tensile_positive
+  energy_reference: absolute
+  vasp_energy_kind: free
+
+analysis:
+  bootstrap:
+    n_resamples: 1000
+    seed: 12345
+    unit: structure
+  thresholds: {}
+  # If no generation seed metadata exists, seed-disjointness is unverified.
+  generation_seed_key: null
+  near_duplicate:
+    round_decimals: 6
+    # Pick a scientifically justified threshold; do not copy a guessed value.
+    # rmsd_threshold: 0.05

@@ -1,0 +1,115 @@
+# 多组批量比较：复制为 compare.yaml，再将所有示例路径和 N 改成实际值。
+# 也可另存 batch.yaml，并在入口中使用 --config batch.yaml。
+# 每一组恰好一个测试集；本组所有模型共享它，各组可以使用不同测试集。
+# 相对路径均相对于本 YAML 文件。程序不会根据目录名猜模型、训练来源、N 或 seed。
+# 这些路径是占位示例，不会下载模型或生成训练/测试数据。
+output_root: ./batch_results
+continue_on_error: true
+
+# 公共数据约定。仅在已核实后按实际文件修改；组内可以显式覆盖。
+conventions:
+  energy_key: REF_energy
+  forces_key: force
+  stress_key: REF_stress
+  stress_unit: eV/angstrom^3
+  stress_sign: tensile_positive
+  energy_reference: absolute
+  vasp_energy_kind: free
+
+# 各组继承的分析设置；线程数明确为 1。
+analysis:
+  threads: 1
+  bootstrap:
+    n_resamples: 1000
+    seed: 12345
+    unit: structure
+  thresholds: {}
+  generation_seed_key: null
+  near_duplicate:
+    round_decimals: 6
+
+groups:
+  # 第一组：MACE 与 NEP 都在 test_A.xyz 上预测和比较。
+  - id: group_A
+    test_sets:
+      - id: shared_test
+        label: Group A shared test
+        path: ./data_A/test_A.xyz
+        kind: in_distribution_candidate
+        in_distribution_methods: []
+
+    methods:
+      - id: training_source
+        label: Group A training source
+        # 当前 YAML 所在目录已存在；实际原始数据在它的 data_A 子目录。
+        analysis_root: .
+        train_sets:
+          # N 是划分训练/验证前的实际结构数；100 仅为待替换示例值。
+          - N: 100
+            path: ./data_A/train_pool_A.xyz
+            # 有对应记录时可取消注释，并填写真实路径：
+            # split_record: ./data_A/frame_map.csv
+            # fit_path: ./data_A/fit_train.xyz
+            # valid_path: ./data_A/valid.xyz
+
+    models:
+      - id: mace_model
+        type: mace
+        backend: mace_torch
+        file: ./models_A/mace_A.model
+        # 只对来源可信的 checkpoint 保持 true。
+        trusted: true
+        device: cpu
+        dtype: float64
+        method: training_source
+        N: 100
+        seed: null
+
+      - id: nep_model
+        type: nep
+        backend: calorine
+        file: ./models_A/nep_A.txt
+        # calorine 使用 CPU；环境中需已安装对应后端。
+        device: cpu
+        method: training_source
+        N: 100
+        seed: null
+
+  # 第二组：独立的模型、训练源和 test_B.xyz，与第一组不混合测试集。
+  # 组内 id 可以复用；它们的作用域是当前组。
+  - id: group_B
+    test_sets:
+      - id: shared_test
+        label: Group B shared test
+        path: ./data_B/test_B.xyz
+        kind: in_distribution_candidate
+        in_distribution_methods: []
+
+    methods:
+      - id: training_source
+        label: Group B training source
+        analysis_root: .
+        train_sets:
+          # 200 同样是示例，必须改为该模型实际使用的训练+验证池数量。
+          - N: 200
+            path: ./data_B/train_pool_B.xyz
+
+    models:
+      - id: mace_model
+        type: mace
+        backend: mace_torch
+        file: ./models_B/mace_B.model
+        trusted: true
+        device: cpu
+        dtype: float64
+        method: training_source
+        N: 200
+        seed: null
+
+    # 可选的组内覆盖：未写出的公共设置继续继承。
+    analysis:
+      bootstrap:
+        n_resamples: 500
+
+# 每组的结果目录由批量入口在 output_root 下独立创建。
+# 不在各组里再写 output_root；不会把两组的测试数据或预测结果混成一组。

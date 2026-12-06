@@ -1,0 +1,5 @@
+# VASP 参考能量及目录处理方式。
+energy: free
+recursive: false
+allow_partial: false
+position_tolerance: 0.0001

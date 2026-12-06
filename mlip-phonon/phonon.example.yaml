@@ -1,0 +1,15 @@
+# 路径相对于本配置；模型和参考也可填写 WSL 绝对路径。
+reference: ./reference/phonopy_params.yaml
+output_root: ./results
+models:
+  - id: sample_mace
+    label: Sample MACE
+    file: ./trained.model
+    trusted: true
+device: cuda
+dtype: float64
+mesh: [8, 8, 8]
+band_points: 51
+low_frequency_thz: 3.0
+imaginary_threshold_thz: -0.1
+nac: reference

@@ -1,0 +1,10 @@
+.ops-dialog { width: min(600px, calc(100vw - 28px)); padding: 0; max-height: 92dvh; overflow: auto; }
+#config-editor { width: min(820px, calc(100vw - 28px)); }
+.ops-body { padding: 18px 22px; display: grid; gap: 14px; }
+.ops-dialog .inline-error { margin: 0 22px 14px; }
+.ops-path { font-size: 12px; overflow-wrap: anywhere; color: var(--muted, #52646b); }
+.ops-body .config-text { min-height: 220px; height: min(48vh, 550px); resize: vertical; width: 100%; white-space: pre; overflow: auto; background: #fbfdfc; border: 1px solid var(--border, #cadad7); border-radius: 8px; padding: 12px; font: 13px/1.6 Consolas, monospace; tab-size: 2; }
+.ops-directory { display:flex; gap:8px; }
+.ops-directory input { min-width:0; flex:1; }
+.ops-directory .btn { flex-shrink:0; }
+

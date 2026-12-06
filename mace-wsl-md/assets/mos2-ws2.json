@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "name": "mos2-ws2",
+  "structure": {"file": "mos2_ws2.vasp", "pbc": [true, true, false], "repeat": [1, 1, 1]},
+  "model": {"family": "mp", "name": "small", "dtype": "float32", "trusted": true, "dispersion": false, "enable_cueq": false},
+  "run": {"mode": "md", "steps": 20, "temperature_K": 300, "timestep_fs": 1, "friction_per_fs": 0.002, "seed": 2026, "log_interval": 5, "trajectory_interval": 10, "fix_com": true},
+  "runtime": {"device": "cuda", "threads": 2, "memory_fraction": 0.8, "output_root": "runs", "gpu_lock_file": null}
+}

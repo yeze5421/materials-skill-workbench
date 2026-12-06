@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器学习势声子谱"
+  short_description: "在同一参考晶体上核对多个 MACE 势的声子色散、低频误差与虚频比例"
+  default_prompt: "使用 $mlip-phonon 比较所选 MACE 势与同一 DFT 参考的声子谱。"

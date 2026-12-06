@@ -1,0 +1,4 @@
+interface:
+  display_name: "MACE WSL 模拟"
+  short_description: "用结构文件与配置复用 WSL 中的 MACE 单点、弛豫和分子动力学工作流"
+  default_prompt: "使用 $mace-wsl-md 为我的结构配置 MACE 模型，在 WSL 中验证并运行模拟。"

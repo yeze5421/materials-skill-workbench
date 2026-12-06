@@ -1,0 +1,19 @@
+.monitor-dialog {width:min(700px,94vw); padding:0; color:var(--ink); border:1px solid var(--border); border-radius:12px; box-shadow:0 16px 64px #17313926;}
+.monitor-dialog[open] {display:flex; flex-direction:column; max-height:90dvh;}
+.monitor-content {overflow:auto; min-height:0; padding:0 22px 16px;}
+.monitor-content h3 {margin:18px 0 8px; font-size:15px;}
+.monitor-device,.monitor-task {padding:12px 13px; border:1px solid var(--border); border-radius:8px; background:#fbfdfc;}
+.monitor-device {display:grid; gap:6px; font-size:13px;}
+.monitor-task + .monitor-task,.monitor-device + .monitor-device {margin-top:8px;}
+.monitor-task-title {display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:14px;}
+.monitor-task-title strong {overflow-wrap:anywhere;}
+.monitor-task-title span {white-space:nowrap; color:#17685d; font-size:12px;}
+.monitor-task p {margin:5px 0;}
+.monitor-muted,.monitor-path,#monitor-feedback {color:#536968; font-size:12px;}
+.monitor-path {overflow-wrap:anywhere; font-family:ui-monospace,monospace; line-height:1.5;}
+.monitor-progress-label,.monitor-eta {font-size:13px;}
+.monitor-content progress {width:100%; height:7px; accent-color:#078078;}
+.monitor-buttons {display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:7px;}
+.monitor-link {background:none; border:none; padding:0; color:#07736a; cursor:pointer; font:inherit; font-size:12px;}
+.monitor-link:hover {text-decoration:underline;}
+.monitor-dialog .dialog-actions {justify-content:space-between;}

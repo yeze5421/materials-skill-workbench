@@ -1,0 +1,16 @@
+.prep-dialog { width: min(650px, 94vw); }
+.prep-fields { display: grid; gap: 13px; }
+.prep-fields small { color: #526667; margin-top: 5px; display: block; }
+.prep-fields .field-caption { display: block; margin-bottom: 6px; }
+.prep-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; }
+.prep-path { display: flex; align-items: stretch; gap: 7px; }
+.prep-path input { flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+.prep-fields summary { cursor: pointer; }
+.prep-fields details > .prep-columns, #prep-model-fields .form-field { margin-top: 9px; }
+.prep-fields [hidden] { display: none; }
+#prep-summary, #prep-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+#prep-result { border-left: 3px solid var(--accent,#007467); background: #f0f7f5; padding: 11px; border-radius: 4px; }
+#prep-result strong, #prep-summary { display: block; margin-bottom: 7px; }
+#prep-yaml { max-height: 230px; overflow: auto; font-size: 12px; }
+#prep-message:empty { display: none; }
+.prep-error { color: #96332c; }

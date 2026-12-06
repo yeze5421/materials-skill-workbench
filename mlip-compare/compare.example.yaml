@@ -1,0 +1,70 @@
+# Copy to any job directory as compare.yaml, then replace the paths/declarations.
+# Every relative path is resolved against THIS file, regardless of launch cwd.
+# All models predict exactly the one unified test set below.
+output_root: ./compare_results
+
+test_sets:
+  - id: unified_test
+    label: My test set
+    path: ./test.xyz
+    kind: in_distribution_candidate
+    # Keep empty if domain/source association is unknown; never infer from names.
+    in_distribution_methods: []
+
+methods:
+  - id: training_source
+    label: My training source
+    # Explicit container for optional plots; it must exist and stay outside raw input directories.
+    analysis_root: .
+    train_sets:
+      # N is the total training+validation pool count BEFORE the split.
+      - N: 100
+        path: ./train_pool.xyz
+        # Optional when available, but preserve them for a complete split audit:
+        # split_record: ./frame_map.csv
+        # fit_path: ./fit_train.xyz
+        # valid_path: ./valid.xyz
+
+models:
+  - id: my_mace
+    type: mace
+    backend: mace_torch
+    file: ./model.model
+    trusted: true
+    device: cpu
+    dtype: float64
+    method: training_source
+    N: 100
+    # Fill only a known training seed; null means unknown.
+    seed: null
+
+conventions:
+  energy_key: REF_energy
+  forces_key: force
+  stress_key: REF_stress
+  stress_unit: eV/angstrom^3
+  stress_sign: tensile_positive
+  energy_reference: absolute
+  vasp_energy_kind: free
+
+analysis:
+  threads: 1
+  bootstrap:
+    n_resamples: 1000
+    seed: 12345
+    unit: structure
+  thresholds: {}
+  generation_seed_key: null
+  near_duplicate:
+    round_decimals: 6
+
+# For NEP, REPLACE the models entry with (do not add a second models: key):
+#   - id: my_nep
+#     type: nep
+#     backend: calorine     # requires installed calorine; CPU adapter
+#     file: ./nep.txt
+#     method: training_source
+#     N: 100
+#     seed: null
+# Other explicit NEP backends: pynep, or nep_exe plus executable: /path/to/nep.
+# Do not add or select model paths based only on similar directory/file names.

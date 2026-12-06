@@ -1,0 +1,70 @@
+# INPUT  ·  编辑本文件即可出图。路径以本文件所在文件夹为起点。
+# 以 UTF-8 保存。字符串、路径和颜色保留双引号，行首 # 表示说明或暂时关闭的选项。
+
+[run]
+steps = ["plot", "stitch"]  # 先画图，再拼图。只画图填 ["plot"]，只拼图填 ["stitch"]。
+
+[plot]
+# 每个模型填写一行；file 指向含参考值和预测值的 NPZ 或 CSV。
+models = [
+    { name = "模型 A", file = "A.npz" },
+    { name = "模型 B", file = "B.npz" },
+]
+
+properties = ["energy", "forces", "stress"]           # 可只填 ["energy"] 等子集
+figures = ["overview", "detail", "summary", "errors", "bars"] # 总图、各项与残差、RMSE 汇总、误差累计分布、柱状图
+formats = ["png", "pdf"]
+out = "pic"
+text = "minimal"                                    # minimal 保留坐标等读图标签；none 完全无字
+language = "zh"                                     # zh 中文；en 英文
+
+# 画布尺寸以英寸为单位，仅设宽度可让每种图保留自身宽高比。
+width = 12
+# height = 8                                        # 固定为 12 × 8 英寸时，600 DPI 对应 7200 × 4800 像素
+dpi = 600
+point_size = 15                                     # 散点面积（pt²）
+font_size = 11                                      # 基础字号（pt）
+colors = ["#276487", "#C05331"]                     # 依次对应各模型；增减模型时同步改，或注释此行自动配色
+# cmap = "viridis"                                  # 可选密度色带；注释时用内置色带
+
+[plot.bars]
+# 预测文件模式：每种性质单独成图面板，共用上面 [plot] 的模型、性质、配色和输出设置。
+source = "predictions"
+metric = "rmse"                 # rmse 或 mae
+group_by = "source"             # source 包含全体和各测试来源；all 只有全体
+orientation = "horizontal"      # horizontal 横向；vertical 纵向
+show_values = true              # 柱端显示数值；[plot] text = "none" 时隐藏所有文字
+decimals = 3
+show_legend = true
+bar_width = 0.76                # 每组柱占用的宽度比例，范围大于 0 到 1
+filename = "07_bars"            # 输出文件名，不带目录和后缀；目录与格式用 [plot] 的 out、formats
+# categories = ["all", "ase", "mivs"]   # 选择并排列来源，大小写与数据一致
+# series = ["模型 A", "模型 B"]          # 选择并排列模型；此处填写图例中对应的名称
+# colors = ["#276487", "#C05331"]       # 可单独设置柱子颜色，按最终显示的系列顺序
+# title = "两种模型的预测误差"           # 默认没有总标题
+# category_label = "测试来源"
+# value_label = "误差"                  # 可覆盖数值轴名称；物理单位保留
+#
+# 自己的数值也能画：改 source = "table"，移除 metric 与 group_by。
+# 任选一种数据输入方式：
+# file = "my_values.csv"                # 读取 CSV，路径相对 INPUT
+# category_column = "来源"              # CSV 表头示例：来源,模型,数值
+# series_column = "模型"
+# value_column = "数值"
+# 或直接填 rows（默认键名 category、series、value）：
+# rows = [{category="集合 A", series="模型 A", value=1.2}, {category="集合 A", series="模型 B", value=0.7}]
+# unit = "GPa"                          # table 模式填写表中数值的单位
+
+[stitch]
+# 依次填写已有图片，或填上一步的输出；下例依赖 detail 生成的能量图和力图。
+images = ["pic/01_energy.png", "pic/02_forces.png"]
+output = "pic/05_stitched_energy_forces.png"
+layout = "row"                                      # row 横排；column 竖排；grid 网格
+cols = 2                                            # 网格的列数
+trim = true                                         # 自动去掉空白边
+crop = [0, 0, 0, 0]                                 # 固定裁边像素：左、上、右、下
+gap = 64                                            # 图片之间的像素间距
+margin = 48                                         # 拼图四周留白的像素数
+background = "white"                                # 可填 "#ffffff"；透明 PNG 可填 "transparent"
+dpi = 600                                           # 拼图的印刷标记，像素尺寸由输入图和缩放参数决定
+# height = 1600                                     # 拼图内每张图的高度（像素）；也可改用 width 或 max_side，三选一

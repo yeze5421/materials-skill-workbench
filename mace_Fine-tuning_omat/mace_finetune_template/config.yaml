@@ -1,0 +1,59 @@
+# 每次新建作业优先改 model.file、数据字段、任务名。相对路径以本文件为起点。
+# prepare_data.py 默认把训练和验证数据写入下面的 data/ 路径。
+schema_version: 1
+name: mace_finetune_efs
+output_root: runs
+model:
+  # 填自己信任的本地 MACE 基础权重，可写 WSL 绝对路径，也可指向下面的默认位置。
+  file: models/foundation.model
+  trusted: true
+  sha256: null  # 自动记录文件摘要。也可填已知的 64 位 SHA-256，训练前会核对。
+  head: null    # 单 head 自动选择；多 head 请填写模型中实际使用的名称，区分大小写。
+data:
+  pool: data/pool.xyz
+  train: data/train.xyz
+  valid: data/valid.xyz
+  frame_map: data/frame_map.csv
+  # 留空自动统计；如知道期望数量，可填正整数进行额外核对。
+  expected_pool: null
+  expected_train: null
+  expected_valid: null
+  # 与 extxyz 的实际字段对应。能量是每个结构的总能量。
+  energy_key: REF_energy
+  forces_key: force
+  stress_key: REF_stress
+  energy_unit: eV
+  forces_unit: eV/angstrom
+  stress_unit: eV/angstrom^3
+  stress_sign: tensile_positive
+runtime:
+  threads: 1
+  gpu_lock: ~/.mace-finetune-gpu.lock
+training:
+  device: cuda  # 在 CPU 上运行时改成 cpu。
+  default_dtype: float32
+  seed: 123
+  multiheads_finetuning: false
+  foundation_model_elements: false
+  E0s: estimated
+  loss: stress
+  compute_stress: true
+  energy_weight: 10.0
+  forces_weight: 10.0
+  stress_weight: 1.0
+  lr: 0.001
+  weight_decay: 0.0
+  ema: true
+  ema_decay: 0.999
+  clip_grad: 1.0
+  swa: false
+  batch_size: 1
+  valid_batch_size: 1
+  max_num_epochs: 2048
+  patience: 2048
+  eval_interval: 1
+  num_workers: 0
+  amsgrad: true
+  save_all_checkpoints: false
+  keep_checkpoints: false
+  save_cpu: true

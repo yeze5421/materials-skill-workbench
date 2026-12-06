@@ -1,0 +1,4 @@
+interface:
+  display_name: "VASP 转 NEP / MACE 训练集"
+  short_description: "自动核对 POSCAR 与 VASP 输出，生成 NEP、MACE 共用训练集"
+  default_prompt: "使用 $vasp-to-train 将指定目录内的 VASP 静态自洽结果转换为 NEP 和 MACE 共用的 train.xyz。"

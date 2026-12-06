@@ -1,0 +1,102 @@
+# 单组、多模型共享一个测试集。
+# 复制为 compare.yaml，将路径、训练来源和 N 改为真实声明后使用。
+# 相对路径均相对于本 YAML；analysis_root: . 指向已存在的本目录。
+# seed: null 表示训练种子未知，不从文件名推测。
+output_root: ./compare_results
+
+test_sets:
+  - id: unified_test
+    label: One test set shared by all four models
+    path: ./data/test.xyz
+    kind: in_distribution_candidate
+    in_distribution_methods: []
+
+# 两个显式训练来源；各自的结构数可以不同。
+methods:
+  - id: source_A
+    label: Training source A
+    analysis_root: .
+    train_sets:
+      # N 为训练+验证划分之前的池数量；100 是待替换的示例值。
+      - N: 100
+        path: ./data/source_A/train_pool.xyz
+        # split_record: ./data/source_A/frame_map.csv
+        # fit_path: ./data/source_A/fit_train.xyz
+        # valid_path: ./data/source_A/valid.xyz
+
+  - id: source_B
+    label: Training source B
+    analysis_root: .
+    train_sets:
+      # 200 是待替换的示例值，不是根据模型文件名推断的数量。
+      - N: 200
+        path: ./data/source_B/train_pool.xyz
+        # split_record: ./data/source_B/frame_map.csv
+        # fit_path: ./data/source_B/fit_train.xyz
+        # valid_path: ./data/source_B/valid.xyz
+
+models:
+  - id: mace_A
+    type: mace
+    backend: mace_torch
+    file: ./models/mace_A.model
+    # 只对来源可信的 checkpoint 保持 true。
+    trusted: true
+    device: cpu
+    dtype: float64
+    method: source_A
+    N: 100
+    seed: null
+
+  - id: nep_A
+    type: nep
+    backend: calorine
+    file: ./models/nep_A.txt
+    device: cpu
+    method: source_A
+    N: 100
+    seed: null
+
+  - id: mace_B
+    type: mace
+    backend: mace_torch
+    file: ./models/mace_B.model
+    trusted: true
+    device: cpu
+    dtype: float64
+    method: source_B
+    N: 200
+    seed: null
+
+  - id: nep_B
+    type: nep
+    backend: calorine
+    file: ./models/nep_B.txt
+    device: cpu
+    method: source_B
+    N: 200
+    seed: null
+
+# 下面约定必须与真实参考数据一致；不自动换能量口径或翻转应力符号。
+conventions:
+  energy_key: REF_energy
+  forces_key: force
+  stress_key: REF_stress
+  stress_unit: eV/angstrom^3
+  stress_sign: tensile_positive
+  energy_reference: absolute
+  vasp_energy_kind: free
+
+analysis:
+  threads: 1
+  bootstrap:
+    n_resamples: 1000
+    seed: 12345
+    unit: structure
+  thresholds: {}
+  generation_seed_key: null
+  near_duplicate:
+    round_decimals: 6
+
+# 四个模型都只预测上面的 unified_test，不分别指定或拼接测试集。
+# calorine 后端在 CPU 上执行，需预先安装；模型和数据路径均为占位符。

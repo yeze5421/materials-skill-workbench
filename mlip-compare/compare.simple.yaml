@@ -1,0 +1,11 @@
+# 替换为实际文件路径，相对路径相对于本配置文件。
+model: ./model.model
+test_set: ./test.xyz
+output: ./compare_results
+
+# 可按需覆盖标准配置。多个模型和数据来源可使用完整配置。
+# overrides:
+#   models:
+#     - device: cuda
+#   analysis:
+#     threads: 2

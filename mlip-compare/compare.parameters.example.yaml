@@ -1,0 +1,13 @@
+# 比较参数。模型、测试集与输出目录写在工作目录的 INPUT。
+device: cpu
+dtype: float64
+analysis:
+  threads: 1
+  bootstrap:
+    n_resamples: 1000
+    seed: 12345
+    unit: structure
+  thresholds: {}
+  generation_seed_key: null
+  near_duplicate:
+    round_decimals: 6

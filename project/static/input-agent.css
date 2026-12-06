@@ -1,0 +1,6 @@
+#input-recommendation { margin: .15rem 0 .65rem; padding: .55rem .7rem; background: #f1f7f5; border-left: 3px solid #39766c; border-radius: 4px; font-size: .8rem; }
+#input-recommendation > strong, #input-recommendation > span { display: block; }
+#input-recommendation > span { color: #4e6667; line-height: 1.45; margin-top: .15rem; overflow-wrap: anywhere; }
+.input-actions { display: flex; flex-wrap: wrap; gap: .2rem .7rem; }
+.input-actions .source-btn { margin: .2rem 0 0; padding: .1rem 0; }
+.input-auto { display: flex; align-items: center; gap: .35rem; margin-top: .3rem; }

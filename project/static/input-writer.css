@@ -1,0 +1,37 @@
+#open-input-writer { margin-left:auto; }
+#input-writer-dialog { width:min(660px, 95vw); max-height:90dvh; overflow:hidden; }
+#input-writer-dialog[open] { display:flex; flex-direction:column; }
+#input-writer-dialog .dialog-head { flex:none; }
+.iw-location { display:flex; align-items:center; gap:12px; padding:10px 20px; border-bottom:1px solid var(--border); }
+.iw-location > div { min-width:0; flex:1; }
+.iw-location small, .iw-location code { display:block; }
+.iw-location small, .iw-selection span, .iw-note { color:var(--muted); font-size:12px; }
+.iw-location code { margin-top:3px; font-size:12px; overflow-wrap:anywhere; }
+.iw-location button { flex:none; }
+.iw-body { min-height:0; overflow:auto; padding:16px 20px; }
+#iw-instruction { resize:vertical; min-height:5em; }
+#iw-settings { font-size:13px; margin-bottom:12px; }
+#iw-settings summary { cursor:pointer; color:var(--teal-dark); }
+#iw-settings[open] summary { margin-bottom:8px; }
+.iw-body .iw-note { margin:7px 0 13px; line-height:1.55; }
+.iw-selection { display:flex; align-items:center; gap:10px; }
+.iw-selection button { margin-left:auto; }
+.iw-missing { padding:8px 12px; border-left:3px solid #a87b37; background:#fbf8f2; font-size:13px; margin:8px 0 12px; }
+.iw-missing ul { margin:4px 0 0; padding-left:1.35em; }
+.iw-missing li, #iw-reason { overflow-wrap:anywhere; }
+#iw-content { min-height:10rem; height:min(34vh, 320px); resize:vertical; font:13px/1.55 Consolas, monospace; tab-size:2; }
+.iw-overwrite { display:flex; align-items:center; gap:6px; font-size:13px; margin:10px 0; }
+.iw-body .inline-error { margin:10px 0 0; }
+#iw-log { margin-top:4px; }
+#iw-local-fields { margin:0; padding:0; border:0; min-width:0; }
+.iw-model-card { border:1px solid var(--border); border-radius:8px; padding:10px 13px; margin-bottom:9px; }
+.iw-model-head { display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:8px; }
+.iw-path-row { display:flex; gap:8px; align-items:flex-end; margin-bottom:8px; }
+.iw-path-row > label { flex:1; min-width:0; margin:0; }
+.iw-path-row > button { flex:none; }
+#iw-local details { margin:12px 0; font-size:13px; }
+#iw-local details summary { cursor:pointer; color:var(--teal-dark); }
+#iw-local details[open] summary { margin-bottom:8px; }
+#iw-test-field { margin-top:14px; }
+.iw-run-choices .iw-note { margin-left:8px; }
+.iw-run-choices label { margin-top:8px; }

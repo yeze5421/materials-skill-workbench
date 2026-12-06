@@ -1,0 +1,50 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite3*
+*.db-journal
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+
+# Calculations and local job history
+OUTCAR
+POTCAR
+POTCAR.*
+WAVECAR
+CHGCAR
+vasprun.xml
+*.traj
+*.extxyz
+train.xyz
+valid.xyz
+test.xyz
+*.model
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.log
+.attempts/
+workflow_runs/
+.codex-backups/
+/model/
+/omat_mace/
+/mlip_merged100_*/
+/mlip-compare/pic/
+
+# Local archives and operating-system files
+*.zip
+*.7z
+*.tar
+*.tgz
+*.tar.gz
+Thumbs.db
+.DS_Store

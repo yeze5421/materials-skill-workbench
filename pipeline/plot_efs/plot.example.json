@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "name": "模型 A",
+      "file": "A.npz"
+    },
+    {
+      "name": "模型 B",
+      "file": "B.npz"
+    }
+  ],
+  "properties": [
+    "energy",
+    "forces",
+    "stress"
+  ],
+  "figures": [
+    "overview"
+  ],
+  "formats": [
+    "png",
+    "pdf"
+  ],
+  "text": "minimal",
+  "colors": [
+    "#276487",
+    "#C05331"
+  ],
+  "cmap": "cividis",
+  "width": 12,
+  "height": 8,
+  "dpi": 600,
+  "point_size": 15,
+  "font_size": 11,
+  "out": "pic"
+}

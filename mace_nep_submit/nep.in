@@ -1,0 +1,16 @@
+# External NEP energy/force training settings; change these for your dataset.
+# The element list is derived and checked against the selected structures.
+type {num_types} {elements}
+version 4
+cutoff 8 4
+n_max 4 4
+basis_size 8 8
+l_max 4 0 0
+neuron 50
+
+generation 100000
+batch 1000
+population 50
+lambda_e 1.0
+lambda_f 1.0
+lambda_v 0.0
